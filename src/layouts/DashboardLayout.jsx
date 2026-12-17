@@ -5,7 +5,7 @@ import BottomNav from "../components/BottomNav";
 
 export default function DashboardLayout() {
   return (
-    <div className="min-h-screen bg-[#f7faf8]">
+<div className="min-h-screen bg-transparent">
       <Sidebar />
 
       <main className="min-h-screen md:ml-64">

@@ -1,5 +1,10 @@
 import { motion } from "framer-motion";
-import { ArrowRight, LockKeyhole, Mail } from "lucide-react";
+import {
+  ArrowRight,
+  LockKeyhole,
+  Mail,
+  ShieldCheck,
+} from "lucide-react";
 import { useState } from "react";
 import {
   Link,
@@ -23,8 +28,7 @@ export default function Login() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  const from =
-    location.state?.from || "/dashboard";
+  const from = location.state?.from || "/dashboard";
 
   const handleChange = (event) => {
     setForm((prev) => ({
@@ -39,209 +43,168 @@ export default function Login() {
     setLoading(true);
 
     try {
-    await login(
-      form.email,
-      form.password
-    );
+      await login(form.email, form.password);
 
-    navigate(from, {
-      replace: true,
-    });
-  } catch (error) {
-    console.error(
-      "Login error:",
-      error
-    );
+      navigate(from, {
+        replace: true,
+      });
+    } catch (error) {
+      console.error("Login error:", error);
 
-    setError(
-      error.response?.data?.message ||
+      setError(
+        error.response?.data?.message ||
         "Unable to sign in. Try again."
-    );
-  } finally {
-    setLoading(false);
-  }
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
-    <div className="min-h-screen bg-[#f7faf8]">
-      <div className="grid min-h-screen lg:grid-cols-2">
-        {/* Branding */}
+    <div
+      className="payflow-animated-background relative flex min-h-screen items-center justify-center overflow-hidden px-5 py-10"
+    >
+      <div className="absolute inset-0 bg-gradient-to-br from-blue-950/30 via-transparent to-indigo-950/30" />
 
-        <div className="hidden bg-ink-900 p-12 text-white lg:flex lg:flex-col lg:justify-between">
-          <div className="flex items-center gap-3">
-            <div className="grid h-11 w-11 place-items-center rounded-2xl bg-brand-600 font-black">
-              P
-            </div>
-
-            <span className="text-xl font-extrabold">
-              PayFlow
-            </span>
+      <motion.div
+        initial={{ opacity: 0, y: 25 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.55 }}
+        className="relative z-10 w-full max-w-md"
+      >
+        <div className="mb-7 text-center">
+          <div className="mx-auto mb-3 grid h-14 w-14 place-items-center rounded-2xl bg-blue-600 text-2xl font-black text-white shadow-xl shadow-blue-900/30">
+            P
           </div>
 
-          <div className="max-w-md">
-            <p className="mb-4 text-sm font-bold uppercase tracking-[0.2em] text-brand-400">
-              Your money. Your way.
-            </p>
+          <h1 className="text-3xl font-extrabold tracking-tight text-white">
+            PayFlow
+          </h1>
 
-            <h1 className="text-5xl font-extrabold leading-tight">
-              Payments made simple.
-            </h1>
-
-            <p className="mt-6 leading-7 text-white/50">
-              Send money, fund your wallet and
-              manage everyday payments from one
-              beautiful dashboard.
-            </p>
-          </div>
-
-          <p className="text-sm text-white/30">
-            © 2026 PayFlow
+          <p className="mt-2 text-sm font-medium text-white/80">
+            Your money. Your way.
           </p>
         </div>
 
-        {/* Form */}
-
-        <div className="flex items-center justify-center p-5 sm:p-8">
-          <motion.div
-            initial={{
-              opacity: 0,
-              y: 25,
-            }}
-            animate={{
-              opacity: 1,
-              y: 0,
-            }}
-            transition={{
-              duration: 0.45,
-            }}
-            className="w-full max-w-md"
-          >
-            <div className="mb-8 lg:hidden">
-              <div className="mb-6 flex items-center gap-3">
-                <div className="grid h-11 w-11 place-items-center rounded-2xl bg-brand-600 font-black text-white">
-                  P
-                </div>
-
-                <span className="text-xl font-extrabold">
-                  PayFlow
-                </span>
-              </div>
+        <div className="rounded-[2rem] border border-white/60 bg-white/95 p-7 shadow-2xl shadow-slate-950/30 backdrop-blur-xl sm:p-9">
+          <div className="mb-7">
+            <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-700">
+              <ShieldCheck size={15} />
+              SECURE ACCOUNT ACCESS
             </div>
 
-            <p className="text-sm font-semibold text-brand-600">
+            <h2 className="text-3xl font-extrabold tracking-tight text-slate-900">
               Welcome back
-            </p>
-
-            <h2 className="mt-2 text-3xl font-extrabold">
-              Sign in to PayFlow
             </h2>
 
-            <p className="mt-2 text-sm text-ink-500">
-              Access your wallet and payments.
+            <p className="mt-2 text-sm text-slate-500">
+              Sign in to access your wallet and manage your payments.
             </p>
+          </div>
 
-            {error && (
-              <motion.div
-                initial={{ opacity: 0, y: -8 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="mt-5 rounded-xl bg-red-50 p-3 text-sm font-medium text-red-600"
-              >
-                {error}
-              </motion.div>
-            )}
-
-            <form
-              onSubmit={handleSubmit}
-              className="mt-7 space-y-5"
+          {error && (
+            <motion.div
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="mb-5 rounded-xl border border-red-100 bg-red-50 p-3 text-sm font-medium text-red-600"
             >
-              <div>
-                <label className="mb-2 block text-sm font-semibold">
-                  Email address
-                </label>
+              {error}
+            </motion.div>
+          )}
 
-                <div className="relative">
-                  <Mail
-                    size={18}
-                    className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
-                  />
+          <form onSubmit={handleSubmit} className="space-y-5">
+            <div>
+              <label className="mb-2 block text-sm font-semibold text-slate-700">
+                Email address
+              </label>
 
-                  <input
-                    name="email"
-                    type="email"
-                    required
-                    value={form.email}
-                    onChange={handleChange}
-                    placeholder="you@example.com"
-                    className="w-full rounded-xl border border-gray-200 bg-white py-3 pl-11 pr-4 outline-none transition focus:border-brand-500 focus:ring-4 focus:ring-brand-100"
-                  />
-                </div>
+              <div className="relative">
+                <Mail
+                  size={19}
+                  className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+                />
+
+                <input
+                  name="email"
+                  type="email"
+                  required
+                  value={form.email}
+                  onChange={handleChange}
+                  placeholder="you@example.com"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3.5 pl-12 pr-4 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100"
+                />
               </div>
+            </div>
 
-              <div>
-                <label className="mb-2 block text-sm font-semibold">
-                  Password
-                </label>
+            <div>
+              <label className="mb-2 block text-sm font-semibold text-slate-700">
+                Password
+              </label>
 
-                <div className="relative">
-                  <LockKeyhole
-                    size={18}
-                    className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
-                  />
+              <div className="relative">
+                <LockKeyhole
+                  size={19}
+                  className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+                />
 
-                  <input
-                    name="password"
-                    type="password"
-                    required
-                    value={form.password}
-                    onChange={handleChange}
-                    placeholder="••••••••"
-                    className="w-full rounded-xl border border-gray-200 bg-white py-3 pl-11 pr-4 outline-none transition focus:border-brand-500 focus:ring-4 focus:ring-brand-100"
-                  />
-                </div>
+                <input
+                  name="password"
+                  type="password"
+                  required
+                  value={form.password}
+                  onChange={handleChange}
+                  placeholder="••••••••"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3.5 pl-12 pr-4 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100"
+                />
               </div>
-              <div className="flex justify-end">
-                <Link
-                 to="/forgot-password"
-                 className="text-sm font-semibold text-brand-600 transition hover:text-brand-700"
-         >
-                 Forgot password?
+            </div>
+
+            <div className="flex justify-end">
+              <Link
+                to="/forgot-password"
+                className="text-sm font-bold text-blue-600 transition hover:text-blue-800"
+              >
+                Forgot password?
               </Link>
             </div>
 
-              <motion.button
-                whileHover={{
-                  scale: loading ? 1 : 1.05,
-                }}
-                whileTap={{ scale: 0.97 }}
-                disabled={loading}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 py-4 font-bold text-white shadow-lg shadow-brand-600/20 disabled:opacity-60"
-              >
-                {loading ? (
-                  <>
-                    <span className="h-5 w-5 animate-spin rounded-full border-2 border-white/30 border-t-white" />
-                    Signing in...
-                  </>
-                ) : (
-                  <>
-                    Sign in
-                    <ArrowRight size={18} />
-                  </>
-                )}
-              </motion.button>
-            </form>
+            <motion.button
+              whileHover={{ scale: loading ? 1 : 1.02 }}
+              whileTap={{ scale: 0.97 }}
+              disabled={loading}
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 py-4 font-bold text-white shadow-lg shadow-blue-600/25 transition hover:from-blue-700 hover:to-indigo-700 disabled:opacity-60"
+            >
+              {loading ? (
+                <>
+                  <span className="h-5 w-5 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+                  Signing in...
+                </>
+              ) : (
+                <>
+                  Sign in to PayFlow
+                  <ArrowRight size={18} />
+                </>
+              )}
+            </motion.button>
+          </form>
 
-            <p className="mt-7 text-center text-sm text-ink-500">
-              Don't have an account?{" "}
-              <Link
-                to="/register"
-                className="font-bold text-brand-600"
-              >
-                Create one
-              </Link>
-            </p>
-          </motion.div>
+          <div className="my-7 border-t border-slate-100" />
+
+          <p className="text-center text-sm text-slate-500">
+            Don't have an account?{" "}
+            <Link
+              to="/register"
+              className="font-bold text-blue-600 transition hover:text-blue-800"
+            >
+              Create one
+            </Link>
+          </p>
         </div>
-      </div>
+
+        <p className="mt-6 text-center text-xs font-medium text-white/80">
+          © 2026 PayFlow. Secure payments, made simple.
+        </p>
+      </motion.div>
     </div>
   );
 }

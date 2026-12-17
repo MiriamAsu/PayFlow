@@ -13,7 +13,6 @@
     sans-serif;
 
   color: #111a16;
-  background: #f7faf8;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
@@ -30,7 +29,39 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background: #f7faf8;
+
+  background-color: #f7faf8;
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.12),
+      rgba(15, 23, 42, 0.12)),
+    url("/src/assets/payflow.png");
+
+  background-size: 110% 110%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+
+ animation: payflowMove 8s ease-in-out infinite alternate;
+}
+
+@keyframes payflowMove {
+  from {
+    background-position: 0% 0%;
+    background-size: 110% 110%;
+  }
+
+  to {
+    background-position: 100% 100%;
+    background-size: 140% 140%;
+  }
+}
+
+#root {
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
 }
 
 button,
@@ -55,4 +86,46 @@ button {
 
 ::-webkit-scrollbar-track {
   background: transparent;
+}
+
+.payflow-animated-background {
+  position: relative;
+  isolation: isolate;
+  perspective: 1200px;
+}
+
+.payflow-animated-background::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background-image:
+    linear-gradient(
+      rgba(15, 23, 42, 0.35),
+      rgba(15, 23, 42, 0.35)
+    ),
+    url("/src/assets/payflow.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  animation: payflow3DFlip 12s ease-in-out infinite;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+@keyframes payflow3DFlip {
+  0%, 15% {
+    transform: rotateY(0deg);
+  }
+
+  40%, 60% {
+    transform: rotateY(180deg);
+  }
+
+  85%, 100% {
+    transform: rotateY(360deg);
+  }
 }
