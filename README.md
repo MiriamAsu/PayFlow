@@ -9,6 +9,12 @@ Built with React, Node.js, Express, and MongoDB, PayFlow provides users with a d
 ### PayFlow Dashboard
 
 ![PayFlow Dashboard](src/assets/payflow-dashboard.png)
+### PayFlow Login
+
+![PayFlow Login](src/assets/payflow-login.png)
+### PayFlow Registration
+
+![PayFlow Registration](src/assets/payflow-register.png)
 
 ## Features
 
