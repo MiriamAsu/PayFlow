@@ -4,6 +4,12 @@ PayFlow is a modern digital payment application designed to make everyday financ
 
 Built with React, Node.js, Express, and MongoDB, PayFlow provides users with a digital wallet experience where they can manage funds, send money, pay bills, and monitor transactions.
 
+## Application Preview
+
+### PayFlow Dashboard
+
+![PayFlow Dashboard](src/assets/payflow-dashboard.png)
+
 ## Features
 
 - **User Authentication** — Account registration, login, email verification, and password recovery.
