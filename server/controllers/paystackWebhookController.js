@@ -3,7 +3,7 @@ import crypto from "crypto";
 import Transaction from "../models/Transaction.js";
 import {
   fulfillFunding,
-} from "../services/WalletService.js";
+} from "../services/walletService.js";
 
 export async function paystackWebhook(req, res) {
   const signature =
