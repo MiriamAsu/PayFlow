@@ -2,7 +2,7 @@
 import { useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, ReceiptText } from "lucide-react";
 import { useEffect, useState } from "react";
-import { getTransactions } from "../services/walletService";
+import { getTransactions } from "../services/WalletService";
 import TransactionDetails from "../components/TransactionDetails";
 
 export default function TransactionDetailsPage() {

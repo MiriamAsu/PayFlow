@@ -20,7 +20,7 @@ import {
 import {
   findRecipient,
   sendMoney,
-} from "../services/walletService";
+} from "../services/WalletService";
 
 export default function SendMoneyModal({
   open,

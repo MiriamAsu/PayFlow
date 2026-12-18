@@ -17,7 +17,7 @@ import {
   AlertCircle,
 } from "lucide-react";
 
-import { getTransactions } from "../services/walletService";
+import { getTransactions } from "../services/WalletService";
 
 export default function Transactions() {
   const navigate = useNavigate();

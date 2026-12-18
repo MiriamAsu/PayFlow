@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { X, Smartphone, ReceiptText } from "lucide-react";
-import { buyAirtime, payBill } from "../services/walletService";
+import { buyAirtime, payBill } from "../services/WalletService";
 
 const billProviders = {
   electricity: [

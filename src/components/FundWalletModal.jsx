@@ -7,7 +7,7 @@ import PaystackPop from "@paystack/inline-js";
 import {
   initializeFunding,
   verifyFunding,
-} from "../services/walletService";
+} from "../services/WalletService";
 
 export default function FundWalletModal({
   open,
