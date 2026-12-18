@@ -27,10 +27,7 @@ import Toast from "../components/Toast";
 import Skeleton from "../components/Skeleton";
 import PaymentModal from "../components/PaymentModal";
 
-import {
-  getWallet,
-  getTransactions,
-} from "../services/walletService";
+import { getWallet, getTransactions } from "../services/WalletService";
 
 export default function WalletDashboard() {
   const { user } = useAuth();
