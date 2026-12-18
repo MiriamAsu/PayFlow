@@ -5,7 +5,7 @@ import Transaction from "../models/Transaction.js";
 
 import {
   fulfillFunding,
-} from "../services/WalletService.js";
+} from "../services/walletService.js";
 
 const PAYSTACK_SECRET_KEY =
   process.env.PAYSTACK_SECRET_KEY;
